@@ -128,7 +128,13 @@ export default function ProjectCard({ project, index }) {
       {/* Action buttons */}
       <div className="card-actions">
         {/* Primary: internal portfolio case study */}
-        {project.internalPath && (
+        {/* Optional primaryUrl sends "View analysis" to the published analysis itself; others keep the case study. */}
+        {project.primaryUrl ? (
+          <a href={project.primaryUrl} target="_blank" rel="noreferrer" className="btn-card-primary">
+            <ArrowUpRight size={14} />
+            {t.projects.viewAnalysis}
+          </a>
+        ) : project.internalPath && (
           <ProjectRouteLink project={project} className="btn-card-primary">
             <ArrowUpRight size={14} />
             {t.projects.viewAnalysis}
@@ -136,7 +142,7 @@ export default function ProjectCard({ project, index }) {
         )}
 
         {/* Verified external deployment */}
-        {hasLiveUrl && (
+        {hasLiveUrl && project.liveUrl !== project.primaryUrl && (
           <a href={project.liveUrl} target="_blank" rel="noreferrer" className="btn-card-secondary">
             <Globe size={14} />
             {project.liveLabel?.[language] ?? t.projects.liveTool}
