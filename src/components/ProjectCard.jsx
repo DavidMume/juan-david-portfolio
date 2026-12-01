@@ -14,6 +14,7 @@ import { useLanguage } from '../context/LanguageContext';
 
 const PROJECT_IMAGES = {
   'chocorramo-index':       '/images/portfolio/08-project-chocorramo-index.png',
+  'western-downs-economic-observatory': '/images/portfolio/13-project-western-downs-observatory.jpg',
   'votar-desde-lejos':      '/images/portfolio/09-project-votar-desde-lejos.png',
   'seq-transit-predictor':  '/images/portfolio/10-project-seq-transit-predictor.png',
   'careerops-agent':        '/images/portfolio/12-project-careerops-agent.svg',

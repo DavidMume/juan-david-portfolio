@@ -57,6 +57,7 @@ export default function App() {
 
           {/* Canonical clean case-study paths */}
           <Route path="/chocorramo-index" element={<ProjectDetail slug="chocorramo-index" />} />
+          <Route path="/western-downs" element={<ProjectDetail slug="western-downs-economic-observatory" />} />
           <Route path="/impuesto-saludable" element={<ProjectDetail slug="impuesto-saludable-colombia" />} />
           <Route path="/votar-desde-lejos" element={<ProjectDetail slug="votar-desde-lejos" />} />
           <Route path="/seq-transit" element={<ProjectDetail slug="seq-transit-predictor" />} />

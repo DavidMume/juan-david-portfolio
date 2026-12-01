@@ -47,6 +47,40 @@ export const projects = [
     articleUrl: null,
   },
   {
+    slug: 'western-downs-economic-observatory',
+    title: { en: 'Western Downs: Anatomy of a Regional Economy', es: 'Western Downs: anatomía de una economía regional' },
+    subtitle: {
+      en: 'Independent economic observatory of a Queensland regional council',
+      es: 'Observatorio económico independiente de un gobierno local de Queensland',
+    },
+    description: {
+      en: 'Bilingual scrollytelling and observatory on Western Downs (Queensland) built from original ABS Census, ERP and boundary files: population, industry specialisation, labour market and the energy pipeline. Every published figure is independently recalculated; methodology and claim audit are open on GitHub.',
+      es: 'Narrativa interactiva y observatorio bilingüe sobre Western Downs (Queensland) construido con datos originales del ABS (Censo, ERP y límites oficiales): población, especialización productiva, mercado laboral y cartera de proyectos energéticos. Cada cifra se recalcula de forma independiente; la metodología y la auditoría de afirmaciones están en GitHub.',
+    },
+    problem: {
+      en: 'Regional economic development decisions need evidence that separates specialisation from productivity, residents from workplaces, and announced projects from realised investment.',
+      es: 'Las decisiones de desarrollo económico regional necesitan evidencia que distinga especialización de productividad, residentes de lugares de trabajo y proyectos anunciados de inversión ejecutada.',
+    },
+    results: {
+      en: 'A reproducible, source-linked observatory with location quotients, shift-share, a Mesh Block population map and an Independent Economic Intelligence Brief. Independent research, not affiliated with Western Downs Regional Council.',
+      es: 'Un observatorio reproducible y trazable con cocientes de localización, shift-share, mapa poblacional por Mesh Blocks y un informe ejecutivo independiente. Investigación independiente, sin afiliación con Western Downs Regional Council.',
+    },
+    date: { en: 'December 2026', es: 'Diciembre de 2026' },
+    category: 'data-journalism',
+    categoryLabel: { en: 'Regional economics & economic development', es: 'Economía regional y desarrollo económico' },
+    status: 'published',
+    statusLabel: { en: 'Published', es: 'Publicado' },
+    tags: ['Regional economics', 'Economic development', 'Census', 'GIS', 'Queensland', 'Australia'],
+    technologies: ['React', 'TypeScript', 'MapLibre', 'D3', 'Python', 'GeoPandas', 'Cloudflare Pages'],
+    accent: 'cyan',
+    internalPath: '/western-downs',
+    caseStudyUrl: 'https://juandamunoz.com/western-downs',
+    liveUrl: 'https://western-downs-economic-observatory.pages.dev',
+    liveLabel: { en: 'Live observatory', es: 'Observatorio en vivo' },
+    repoUrl: 'https://github.com/DavidMume/western-downs-economic-observatory',
+    articleUrl: 'https://western-downs-economic-observatory.pages.dev/brief',
+  },
+  {
     slug: 'impuesto-saludable-colombia',
     title: { en: 'Colombia’s healthy tax', es: 'Impuesto saludable en Colombia' },
     subtitle: {
