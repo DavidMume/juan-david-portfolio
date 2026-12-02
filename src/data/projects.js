@@ -54,8 +54,8 @@ export const projects = [
       es: 'Observatorio económico independiente de un gobierno local de Queensland',
     },
     description: {
-      en: 'An editorial, bilingual data story on Western Downs (Queensland): a scroll-driven atlas from Australia to the Mesh Block, then population, work, specialisation, shift-share and the energy pipeline, plus a regional economic observatory. Built from original ABS Census, ERP and boundary files; all 460 published values independently recalculated.',
-      es: 'Una historia de datos editorial y bilingüe sobre Western Downs (Queensland): un atlas que avanza con el desplazamiento desde Australia hasta el Mesh Block, y luego población, trabajo, especialización, shift-share y la cartera energética, más un observatorio económico regional. Construido con datos originales del ABS (Censo, ERP y límites); los 460 valores publicados se recalcularon de forma independiente.',
+      en: 'An interactive economic documentary on Western Downs (Queensland). As you scroll, one map flies from Australia to the Mesh Block and the data transforms in place: population dots become an age pyramid, a 25-year population index, industry clusters, location quotients, a shift-share waterfall, SEIFA geography and the investment pipeline. Built from original ABS data; all 470 published values independently recalculated.',
+      es: 'Un documental económico interactivo sobre Western Downs (Queensland). Al desplazarte, un mapa vuela de Australia al Mesh Block y los datos se transforman en pantalla: los puntos de población se convierten en una pirámide de edades, un índice de población de 25 años, grupos industriales, cocientes de localización, una cascada shift-share, la geografía SEIFA y la cartera de inversión. Construido con datos originales del ABS; los 470 valores publicados se recalcularon de forma independiente.',
     },
     problem: {
       en: 'Regional economic development decisions need evidence that separates specialisation from productivity, residents from workplaces, and announced projects from realised investment.',
@@ -71,7 +71,7 @@ export const projects = [
     status: 'published',
     statusLabel: { en: 'Published', es: 'Publicado' },
     tags: ['Regional economics', 'Economic development', 'Data journalism', 'Census', 'GIS', 'Queensland', 'Australia'],
-    technologies: ['React', 'TypeScript', 'MapLibre', 'D3', 'Scrollytelling', 'Python', 'GeoPandas', 'Cloudflare Pages'],
+    technologies: ['React', 'TypeScript', 'MapLibre', 'Canvas', 'D3', 'Scrollytelling', 'Python', 'GeoPandas', 'Cloudflare Pages'],
     accent: 'cyan',
     internalPath: '/western-downs',
     caseStudyUrl: 'https://juandamunoz.com/western-downs',
