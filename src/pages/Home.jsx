@@ -14,11 +14,11 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <About />
       <Projects />
       <img src="/images/brand/10-editorial-section-divider-transparent.png" className="section-divider" alt="" aria-hidden="true" />
       <WhatIInvestigate />
       <img src="/images/brand/10-editorial-section-divider-transparent.png" className="section-divider" alt="" aria-hidden="true" />
-      <About />
       <ArticlesSection />
       <Highlights />
       <img src="/images/brand/10-editorial-section-divider-transparent.png" className="section-divider" alt="" aria-hidden="true" />

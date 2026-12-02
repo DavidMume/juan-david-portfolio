@@ -5,8 +5,8 @@ import { useLanguage } from '../context/LanguageContext';
 
 const anchorLinks = [
   ['home', '#home'],
-  ['projects', '#projects'],
   ['about', '#about'],
+  ['projects', '#projects'],
   ['articles', '#articles'],
   ['skills', '#skills'],
   ['contact', '#contact'],

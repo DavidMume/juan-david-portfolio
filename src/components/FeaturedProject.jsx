@@ -1,26 +1,24 @@
-import { ArrowUpRight, BookOpen, Github, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, BookOpen, ExternalLink, Github } from 'lucide-react';
 import { Link } from 'react-router';
 import { useLanguage } from '../context/LanguageContext';
 
-const FEATURED_IMAGE = '/images/studenthelper/03-chat.png';
-
-export default function FeaturedProject({ project }) {
+// One of the large homepage cards. Everything shown comes from the project's entry in src/data/projects.js.
+export default function FeaturedProject({ project, number }) {
   const { language, t } = useLanguage();
   const highlights = project.featuredHighlights?.[language] ?? [];
+  const report = project.featuredReport;
+  const hasLive = project.liveUrl?.startsWith('http');
+  const external = report?.href.startsWith('http');
 
   return (
     <article className="featured-project" data-reveal>
       <Link to={project.internalPath} className="featured-project-visual" tabIndex={-1} aria-hidden="true">
-        <div className="featured-window">
-          <div className="featured-window-bar"><i /><i /><i /><span>studenthelper.school</span></div>
-          <img src={FEATURED_IMAGE} alt="" loading="lazy" />
-        </div>
-        <span className="featured-float"><ShieldCheck size={15} />Entra ID · Domain control</span>
+        <img src={project.featuredImage} alt="" loading="lazy" width="1800" height="1045" />
       </Link>
 
       <div className="featured-project-body">
         <div className="featured-project-kicker">
-          <span className="featured-label">{t.projects.featuredLabel}</span>
+          <span className="featured-label">{t.projects.featuredLabel} {String(number).padStart(2, '0')}</span>
           <span className="category-chip">{project.categoryLabel[language]}</span>
           <span className={`status-badge status-${project.status}`}>{project.statusLabel[language]}</span>
         </div>
@@ -47,14 +45,19 @@ export default function FeaturedProject({ project }) {
           <Link to={project.internalPath} className="btn-card-primary">
             <ArrowUpRight size={15} />{t.projects.featuredCta}
           </Link>
-          <Link to={`${project.internalPath}#sh-evidence`} className="btn-card-secondary">
-            <BookOpen size={15} />{t.projects.featuredEvidence}
-          </Link>
+          {hasLive && (
+            <a href={project.liveUrl} target="_blank" rel="noreferrer" className="btn-card-secondary">
+              <ExternalLink size={15} />{project.liveLabel?.[language] ?? t.projects.liveTool}
+            </a>
+          )}
           {project.repoUrl && (
             <a href={project.repoUrl} target="_blank" rel="noreferrer" className="btn-card-secondary">
               <Github size={15} />{t.projects.githubRepo}
             </a>
           )}
+          {report && (external
+            ? <a href={report.href} target="_blank" rel="noreferrer" className="btn-card-secondary"><BookOpen size={15} />{report.label[language]}</a>
+            : <Link to={report.href} className="btn-card-secondary"><BookOpen size={15} />{report.label[language]}</Link>)}
         </div>
       </div>
     </article>

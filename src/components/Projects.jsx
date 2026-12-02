@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Search } from 'lucide-react';
-import { projects } from '../data/projects';
+import { featuredProjects, moreProjects } from '../data/projects';
 import { useLanguage } from '../context/LanguageContext';
 import ProjectCard from './ProjectCard';
 import FeaturedProject from './FeaturedProject';
@@ -21,7 +21,7 @@ export default function Projects() {
   const [searchQuery, setSearchQuery] = useState('');
 
   const filtered = useMemo(() => {
-    return projects.filter((p) => {
+    return moreProjects.filter((p) => {
       const matchCat = activeCategory === 'all' || p.category === activeCategory;
       const q = searchQuery.trim().toLowerCase();
       const matchSearch =
@@ -33,14 +33,25 @@ export default function Projects() {
     });
   }, [activeCategory, searchQuery, language]);
 
-  const featured = filtered.find((p) => p.featured);
-  const rest = filtered.filter((p) => !p.featured);
   useReveal(`${activeCategory}|${searchQuery}|${language}`);
 
   return (
-    <section id="projects" className="section-pad projects-section">
+    <>
+    {/* Featured projects: chosen and ordered in src/data/projects.js (featured, featuredOrder) */}
+    <section id="projects" className="section-pad projects-section featured-section">
       <div className="section-heading centered" data-reveal>
-        <p className="eyebrow">{t.projects.eyebrow}</p>
+        <p className="eyebrow">{t.projects.featuredEyebrow}</p>
+        <h2>{t.projects.featuredTitle}</h2>
+        <p>{t.projects.featuredBody}</p>
+      </div>
+      <div className="featured-grid">
+        {featuredProjects.map((project, i) => <FeaturedProject key={project.slug} project={project} number={i + 1} />)}
+      </div>
+    </section>
+
+    <section id="more-projects" className="section-pad projects-section more-projects-section">
+      <div className="section-heading centered" data-reveal>
+        <p className="eyebrow">{t.projects.moreProjects}</p>
         <h2>{t.projects.title}</h2>
         <p>{t.projects.body}</p>
       </div>
@@ -72,24 +83,19 @@ export default function Projects() {
 
       {/* Count */}
       <p className="projects-count" aria-live="polite">
-        {t.projects.showing} {filtered.length} {t.projects.of} {projects.length}{' '}
+        {t.projects.showing} {filtered.length} {t.projects.of} {moreProjects.length}{' '}
         {t.projects.projectsWord}
       </p>
 
-      {/* Flagship project */}
-      {featured && <FeaturedProject project={featured} />}
-
       {/* Remaining projects — compact grid */}
-      {rest.length > 0 && (
-        <>
-          {featured && <p className="projects-more-label">{t.projects.moreProjects}</p>}
-          <div className="project-grid is-compact">
-            {rest.map((project, index) => (
-              <ProjectCard key={project.slug} project={project} index={index} />
-            ))}
-          </div>
-        </>
+      {filtered.length > 0 && (
+        <div className="project-grid is-compact">
+          {filtered.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} index={index} />
+          ))}
+        </div>
       )}
     </section>
+    </>
   );
 }

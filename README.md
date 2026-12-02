@@ -308,6 +308,25 @@ Each project has bilingual fields:
 
 Never put an internal route in `liveUrl`. Use `null` until an external deployment is verified.
 
+### Homepage order and featured projects
+
+The homepage runs Hero → About → **Featured Projects** → **More Projects** → What I investigate → Articles → Highlights → Skills → Contact.
+
+Featured projects are chosen only in `src/data/projects.js`:
+
+```js
+{
+  slug: 'western-downs-economic-observatory',
+  featured: true,            // show as a large card
+  featuredOrder: 2,          // position among featured cards
+  featuredImage: '/images/featured/western-downs-observatory.jpg', // real screenshot, ~1800×1045 JPEG
+  featuredReport: { href: '...', label: { en: '...', es: '...' } }, // optional report/research link
+  featuredHighlights: { en: [['value', 'label'], ...], es: [...] },  // optional, three items
+}
+```
+
+`featuredProjects` and `moreProjects` (exported from the same file) drive both sections, so a featured project never appears twice. Two featured projects fill the two-column layout; on screens under 900 px they stack. `#projects` anchors the featured section (existing "Back to portfolio" links land there); the compact grid is `#more-projects`.
+
 ## Editing Translations
 
 Interface text lives in:

@@ -1,7 +1,11 @@
 export const projects = [
   {
     slug: 'studenthelper',
+    // Featured projects: set `featured: true` and `featuredOrder` here only; the homepage reads nothing else.
     featured: true,
+    featuredOrder: 1,
+    featuredImage: '/images/featured/studenthelper.jpg',
+    featuredReport: { href: '/studenthelper#sh-evidence', label: { en: 'Research behind it', es: 'La investigación detrás' } },
     featuredHighlights: {
       en: [
         ['Entra ID', 'School sign-in + domain allowlist'],
@@ -48,14 +52,30 @@ export const projects = [
   },
   {
     slug: 'western-downs-economic-observatory',
+    featured: true,
+    featuredOrder: 2,
+    featuredImage: '/images/featured/western-downs-observatory.jpg',
+    featuredReport: { href: 'https://western-downs-economic-observatory.pages.dev/brief', label: { en: 'Economic Development Brief', es: 'Informe de desarrollo económico' } },
+    featuredHighlights: {
+      en: [
+        ['509 / 509', 'Published values recalculated from raw ABS files'],
+        ['13 chapters', 'One continuous map-and-chart story'],
+        ['EN · ES', 'Bilingual, WCAG 2.1 AA checked'],
+      ],
+      es: [
+        ['509 / 509', 'Valores publicados recalculados desde archivos ABS originales'],
+        ['13 capítulos', 'Un solo relato continuo de mapas y gráficos'],
+        ['EN · ES', 'Bilingüe, verificado con WCAG 2.1 AA'],
+      ],
+    },
     title: { en: 'Western Downs: Anatomy of a Regional Economy', es: 'Western Downs: anatomía de una economía regional' },
     subtitle: {
       en: 'Independent economic observatory of a Queensland regional council',
       es: 'Observatorio económico independiente de un gobierno local de Queensland',
     },
     description: {
-      en: 'An interactive economic documentary on Western Downs (Queensland). As you scroll, one map flies from Australia to the Mesh Block and the data transforms in place: population dots become an age pyramid, a 25-year population index, industry clusters, location quotients, a shift-share waterfall, SEIFA geography and the investment pipeline. Built from original ABS data; all 470 published values independently recalculated.',
-      es: 'Un documental económico interactivo sobre Western Downs (Queensland). Al desplazarte, un mapa vuela de Australia al Mesh Block y los datos se transforman en pantalla: los puntos de población se convierten en una pirámide de edades, un índice de población de 25 años, grupos industriales, cocientes de localización, una cascada shift-share, la geografía SEIFA y la cartera de inversión. Construido con datos originales del ABS; los 470 valores publicados se recalcularon de forma independiente.',
+      en: 'An interactive economic documentary on Western Downs (Queensland). As you scroll, one map flies from Australia to the Mesh Block and the data transforms in place: population dots become an age pyramid, a 25-year population index, industry clusters, location quotients, a shift-share waterfall, SEIFA geography and recorded projects by stage. Built from original ABS data; all 509 published values independently recalculated.',
+      es: 'Un documental económico interactivo sobre Western Downs (Queensland). Al desplazarte, un mapa vuela de Australia al Mesh Block y los datos se transforman en pantalla: los puntos de población se convierten en una pirámide de edades, un índice de población de 25 años, grupos industriales, cocientes de localización, una cascada shift-share, la geografía SEIFA y los proyectos registrados por fase. Construido con datos originales del ABS; los 509 valores publicados se recalcularon de forma independiente.',
     },
     problem: {
       en: 'Regional economic development decisions need evidence that separates specialisation from productivity, residents from workplaces, and announced projects from realised investment.',
@@ -540,3 +560,9 @@ export const projects = [
     articleUrl: null,
   },
 ];
+
+// Homepage order: featured projects by `featuredOrder`, then everything else in array order.
+export const featuredProjects = projects
+  .filter((p) => p.featured)
+  .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99));
+export const moreProjects = projects.filter((p) => !p.featured);
