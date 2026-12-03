@@ -59,12 +59,12 @@ export const projects = [
     featuredHighlights: {
       en: [
         ['509 / 509', 'Published values recalculated from raw ABS files'],
-        ['13 chapters', 'One continuous map-and-chart story'],
+        ['14 targets', 'Council’s 2028 targets tracked against comparable data'],
         ['EN · ES', 'Bilingual, WCAG 2.1 AA checked'],
       ],
       es: [
         ['509 / 509', 'Valores publicados recalculados desde archivos ABS originales'],
-        ['13 capítulos', 'Un solo relato continuo de mapas y gráficos'],
+        ['14 metas', 'Metas 2028 del Council seguidas con datos comparables'],
         ['EN · ES', 'Bilingüe, verificado con WCAG 2.1 AA'],
       ],
     },
@@ -74,23 +74,23 @@ export const projects = [
       es: 'Observatorio económico independiente de un gobierno local de Queensland',
     },
     description: {
-      en: 'An interactive economic documentary on Western Downs (Queensland). As you scroll, one map flies from Australia to the Mesh Block and the data transforms in place: population dots become an age pyramid, a 25-year population index, industry clusters, location quotients, a shift-share waterfall, SEIFA geography and recorded projects by stage. Built from original ABS data; all 509 published values independently recalculated.',
-      es: 'Un documental económico interactivo sobre Western Downs (Queensland). Al desplazarte, un mapa vuela de Australia al Mesh Block y los datos se transforman en pantalla: los puntos de población se convierten en una pirámide de edades, un índice de población de 25 años, grupos industriales, cocientes de localización, una cascada shift-share, la geografía SEIFA y los proyectos registrados por fase. Construido con datos originales del ABS; los 509 valores publicados se recalcularon de forma independiente.',
+      en: 'Independent regional economic intelligence for Western Downs (Queensland). One continuous map-and-chart story covers population, labour, industry specialisation and economic performance, then reads the Council’s Economic Development Strategy 2023–2028 against the evidence: each of its 14 targets is tracked only where a comparable observation exists, alongside chapters on the visitor economy, business development programmes and how to evaluate them. Built from original ABS, DEWR, QGSO and RTA data; all 509 core values independently recalculated.',
+      es: 'Inteligencia económica regional independiente sobre Western Downs (Queensland). Un relato continuo de mapas y gráficos recorre población, mercado laboral, especialización industrial y desempeño económico, y luego contrasta la Estrategia de Desarrollo Económico 2023–2028 del Council con la evidencia: cada una de sus 14 metas se sigue solo donde existe una observación comparable, junto con capítulos sobre turismo, programas de desarrollo empresarial y cómo evaluarlos. Construido con datos originales de ABS, DEWR, QGSO y RTA; los 509 valores centrales se recalcularon de forma independiente.',
     },
     problem: {
       en: 'Regional economic development decisions need evidence that separates specialisation from productivity, residents from workplaces, and announced projects from realised investment.',
       es: 'Las decisiones de desarrollo económico regional necesitan evidencia que distinga especialización de productividad, residentes de lugares de trabajo y proyectos anunciados de inversión ejecutada.',
     },
     results: {
-      en: 'A reproducible, source-linked observatory with location quotients, shift-share, a Mesh Block population map and an Independent Economic Intelligence Brief. Independent research, not affiliated with Western Downs Regional Council.',
-      es: 'Un observatorio reproducible y trazable con cocientes de localización, shift-share, mapa poblacional por Mesh Blocks y un informe ejecutivo independiente. Investigación independiente, sin afiliación con Western Downs Regional Council.',
+      en: 'Regional economic intelligence, Council strategic target monitoring, industry analysis, visitor economy, business development and economic development evaluation — with a target register, an event-spending scenario tool and an Independent Economic Intelligence Brief. Independent research, not affiliated with or endorsed by Western Downs Regional Council.',
+      es: 'Inteligencia económica regional, seguimiento de metas estratégicas del Council, análisis industrial, economía del turismo, desarrollo empresarial y evaluación del desarrollo económico, con registro de metas, herramienta de escenarios de gasto en eventos y un informe ejecutivo independiente. Investigación independiente, sin afiliación ni aval de Western Downs Regional Council.',
     },
     date: { en: 'December 2026', es: 'Diciembre de 2026' },
     category: 'data-journalism',
     categoryLabel: { en: 'Regional economics & economic development', es: 'Economía regional y desarrollo económico' },
     status: 'published',
     statusLabel: { en: 'Published', es: 'Publicado' },
-    tags: ['Regional economics', 'Economic development', 'Data journalism', 'Census', 'GIS', 'Queensland', 'Australia'],
+    tags: ['Regional economics', 'Economic development', 'Strategy monitoring', 'Visitor economy', 'Census', 'GIS', 'Queensland', 'Australia'],
     technologies: ['React', 'TypeScript', 'MapLibre', 'Canvas', 'D3', 'Scrollytelling', 'Python', 'GeoPandas', 'Cloudflare Pages'],
     accent: 'cyan',
     internalPath: '/western-downs',
